@@ -1,0 +1,25 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Android build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y android-sdk-platform-23 aapt apksigner zipalign dalvik-exchange
+
+      - name: Build the app
+        run: sh build.sh
+
+      - name: Save the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BantayBarangay-APK
+          path: BantayBarangay.apk
