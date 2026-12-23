@@ -20,7 +20,7 @@ final class Sound {
         this.prefs = prefs;
         effectsOn = prefs.getBoolean("effects", true);
         musicOn = prefs.getBoolean("music", true);
-        pool = new SoundPool.Builder().setMaxStreams(8)
+        pool = new SoundPool.Builder().setMaxStreams(12)
                 .setAudioAttributes(new AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_GAME)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
@@ -29,7 +29,7 @@ final class Sound {
         music = MediaPlayer.create(context, raw(context, "music"));
         if (music != null) {
             music.setLooping(true);
-            music.setVolume(.45f, .45f);
+            music.setVolume(.22f, .22f);
         }
         update();
     }
@@ -41,11 +41,16 @@ final class Sound {
     void play(int sound) {
         if (!effectsOn || !active) return;
         long now = System.currentTimeMillis();
-        // Many defenders act at once; do not stack the same noise.
-        long gap = sound == Game.S_CHOMP ? 450 : sound == Game.S_GROAN ? 2500 : 90;
+        // Many characters act at once; do not stack the same noise.
+        boolean voice = sound >= Game.S_MONSTER;
+        long gap = voice ? 2200 : sound == Game.S_CHOMP ? 600 : sound == Game.S_HIT ? 250
+                : sound == Game.S_DEFENDER + Game.BAWANG ? 900
+                : sound >= Game.S_DEFENDER ? 350 : 90;
         if (now - lastPlayed[sound] < gap) return;
         lastPlayed[sound] = now;
-        pool.play(ids[sound], 1, 1, 1, 0, 1);
+        // Monster voices matter most, then defenders, then small noises.
+        float volume = voice ? 1f : sound == Game.S_HIT || sound == Game.S_CHOMP || sound == Game.S_DIE ? .5f : .85f;
+        pool.play(ids[sound], volume, volume, voice ? 3 : sound >= Game.S_DEFENDER ? 2 : 1, 0, 1);
     }
 
     void toggleEffects() {

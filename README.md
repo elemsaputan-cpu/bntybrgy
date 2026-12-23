@@ -1,6 +1,6 @@
 # Bantay Barangay
 
-A lane-defense game for Android with Filipino folklore monsters.
+A lane-defense game for Android with Filipino folklore monsters. 5 books of 12 levels, plus Endless Night.
 
 ## Get the APK
 1. Open the **Actions** tab of this repository.

@@ -58,26 +58,67 @@ public class Game {
             "The moon-eating serpent. Fills three lanes!"};
 
     // ---------- Sounds (files in res/raw) ----------
-    public static final String[] SOUND_NAMES = {"click", "place", "remove", "collect", "shoot", "hit", "sweep", "splash", "boom", "bell", "light", "heal", "chomp", "die", "groan", "warning", "roar", "carabao", "win", "lose"};
-    public static final int S_CLICK = 0, S_PLACE = 1, S_REMOVE = 2, S_COLLECT = 3, S_SHOOT = 4, S_HIT = 5, S_SWEEP = 6, S_SPLASH = 7, S_BOOM = 8, S_BELL = 9, S_LIGHT = 10, S_HEAL = 11, S_CHOMP = 12, S_DIE = 13, S_GROAN = 14, S_WARNING = 15, S_ROAR = 16, S_CARABAO = 17, S_WIN = 18, S_LOSE = 19;
+    public static final String[] SOUND_NAMES = {"click", "place", "remove", "collect", "hit", "die", "chomp", "warning", "carabao", "win", "lose", "boom", "d_palay", "d_bawang", "d_lola", "d_asin", "d_sili", "d_kalamansi", "d_parol", "d_albularyo", "d_tirador", "d_sinigang", "d_kampana", "d_buntot", "m_aswang", "m_tiyanak", "m_duwende", "m_sigbin", "m_manananggal", "m_kapre", "m_tikbalang", "m_multo", "m_santelmo", "m_mangkukulam", "m_nuno", "m_bungisngis", "m_bakunawa"};
+    public static final int S_CLICK = 0, S_PLACE = 1, S_REMOVE = 2, S_COLLECT = 3, S_HIT = 4, S_DIE = 5, S_CHOMP = 6, S_WARNING = 7, S_CARABAO = 8, S_WIN = 9, S_LOSE = 10, S_BOOM = 11;
+    /** First defender sound and first monster sound; add the type number. */
+    public static final int S_DEFENDER = 12, S_MONSTER = 24;
     /** Sounds waiting to be played; the screen empties this list every frame. */
     public final List<Integer> sounds = new ArrayList<Integer>();
 
-    // ---------- Levels ----------
-    public static final int LEVELS = 12, ENDLESS = 0;
-    public static final String[] LEVEL_NAME = {"Endless Night", "First Night", "Crying in the Dark", "Little People",
-            "Wings at Midnight", "The Balete Tree", "Horse Trail", "Haunted House", "Fire in the Fields",
-            "The Witch", "The Anthill", "Laughing Giant", "Bakunawa"};
-    /** Newest monster for each level. */
+    // ---------- Books and levels ----------
+    public static final int BOOKS = 5, PER_BOOK = 12, LEVELS = BOOKS * PER_BOOK, ENDLESS = 0;
+    public static final String[] BOOK_NAME = {"The Barangay", "Rainy Rice Terraces", "The Misty Forest",
+            "Stormy Shore", "Blood Moon"};
+    public static final String[] BOOK_TWIST = {"Guard the barangay until morning.",
+            "Rain brings more palay, but monsters are tougher.",
+            "Fog hides the far side. A Parol clears its lane.",
+            "Strong winds make monsters faster.",
+            "The red moon makes monsters much stronger. Start with extra palay."};
+    public static final String[] BOSS_NAME = {"BAKUNAWA", "KING KAPRE", "ASWANG QUEEN", "TIKBALANG CHIEF",
+            "BLOOD BAKUNAWA"};
+    static final int[] BOSS_TYPE = {BAKUNAWA, KAPRE, ASWANG, TIKBALANG, BAKUNAWA};
+    public static final String[] LEVEL_NAME = {"Endless Night",
+            "First Night", "Crying in the Dark", "Little People", "Wings at Midnight", "The Balete Tree",
+            "Horse Trail", "Haunted House", "Fire in the Fields", "The Witch", "The Anthill", "Laughing Giant",
+            "Bakunawa",
+            "First Raindrops", "Muddy Paths", "Frog Chorus", "Flooded Steps", "Rice Thieves", "Thunder Hill",
+            "Broken Bridge", "Scarecrow Field", "Night Harvest", "The Old Granary", "Monsoon", "King Kapre",
+            "Edge of the Woods", "Whispering Vines", "Lost Trail", "Firefly Hollow", "Hollow Log",
+            "Spider Silk", "Sunken Grove", "Echo Cave", "Witch's Garden", "Deep Roots", "Heart of Mist",
+            "Aswang Queen",
+            "Salty Breeze", "Fishing Village", "Coral Lights", "High Tide", "Sea Cliffs", "Shipwreck",
+            "Lighthouse", "Crab Moon", "Whirlwind", "Black Sand", "The Typhoon", "Tikbalang Chief",
+            "Red Sky", "Silent Church", "Ash Fields", "Volcano Road", "Bone Bridge", "The Long Dark",
+            "Spirit March", "Last Candle", "Moonless Hour", "Gate of Kasanaan", "Before Dawn",
+            "The Last Eclipse"};
+    /** Monster introduced at each level of Book 1. */
     static final int[] NEW_MONSTER = {-1, ASWANG, TIYANAK, DUWENDE, MANANANGGAL, KAPRE, TIKBALANG, MULTO,
             SANTELMO, MANGKUKULAM, NUNO, BUNGISNGIS, BAKUNAWA};
-    static final int[] BUDGET = {0, 14, 20, 30, 40, 54, 64, 76, 86, 98, 108, 120, 70};
+    static final int[] BUDGET = {0, 14, 20, 30, 40, 54, 64, 76, 86, 98, 108, 120, 60};
+    /** Which monster stars in each level of Books 2 to 5. */
+    static final int[][] STARS = {
+            {TIYANAK, SIGBIN, DUWENDE, KAPRE, NUNO, SANTELMO, TIKBALANG, MANANANGGAL, MULTO, MANGKUKULAM, BUNGISNGIS},
+            {MULTO, NUNO, TIKBALANG, SANTELMO, SIGBIN, MANGKUKULAM, MANANANGGAL, KAPRE, DUWENDE, BUNGISNGIS, TIYANAK},
+            {SIGBIN, TIKBALANG, SANTELMO, MANANANGGAL, KAPRE, MULTO, MANGKUKULAM, DUWENDE, NUNO, BUNGISNGIS, TIYANAK},
+            {MANGKUKULAM, MULTO, SANTELMO, KAPRE, TIKBALANG, MANANANGGAL, NUNO, SIGBIN, BUNGISNGIS, DUWENDE, TIYANAK}};
 
-    /** Highest defender index available at a level. */
+    public static int book(int level) { return level <= 0 ? 0 : (level - 1) / PER_BOOK; }
+    /** 1 to 12 inside its book. */
+    public static int page(int level) { return (level - 1) % PER_BOOK + 1; }
+    public static boolean isBossLevel(int level) { return level > 0 && page(level) == PER_BOOK; }
+
+    /** Number of defenders available at a level. */
     public static int unlockedCount(int level) {
         if (level == ENDLESS) return DEFENDERS;
         return Math.min(DEFENDERS, level + 2);
     }
+
+    public static int newestMonster(int level) {
+        if (level <= PER_BOOK) return NEW_MONSTER[level];
+        return isBossLevel(level) ? BOSS_TYPE[book(level)] : STARS[book(level) - 1][page(level) - 1];
+    }
+
+    private static void addOnce(List<Integer> list, int m) { if (!list.contains(m)) list.add(m); }
 
     public static List<Integer> monstersFor(int level) {
         List<Integer> list = new ArrayList<Integer>();
@@ -85,8 +126,18 @@ public class Game {
             for (int m = 0; m < BAKUNAWA; m++) list.add(m);
             return list;
         }
-        for (int l = 1; l <= level; l++) list.add(NEW_MONSTER[l]);
-        if (level >= 6) list.add(SIGBIN);
+        if (level <= PER_BOOK) {
+            for (int l = 1; l <= level; l++) list.add(NEW_MONSTER[l]);
+            if (level >= 6) list.add(SIGBIN);
+            return list;
+        }
+        int[] stars = STARS[book(level) - 1];
+        int i = page(level) - 1;
+        list.add(ASWANG);
+        list.add(TIYANAK);
+        if (i < 11) addOnce(list, stars[i]);
+        for (int back = 1; back <= 2 + i / 2 && back <= i; back++) addOnce(list, stars[i - back]);
+        addOnce(list, stars[(i + 5) % 11]);
         return list;
     }
 
@@ -103,11 +154,14 @@ public class Game {
     public static class Monster {
         public int type, row;
         public float x, hp, slow, stun, timer, age, hit;
-        public boolean jumped, faded, eating;
+        public boolean jumped, faded, eating, boss;
+        public float speed = 1, maxHp;
         Monster(int type, int row, float x) {
-            this.type = type; this.row = row; this.x = x; hp = M_HP[type];
+            this.type = type; this.row = row; this.x = x; hp = maxHp = M_HP[type];
         }
         public boolean flies() { return type == MANANANGGAL; }
+        /** Bosses survive the carabao. */
+        public boolean isBoss() { return boss || type == BAKUNAWA; }
         public boolean inRow(int r) { return type == BAKUNAWA ? Math.abs(r - row) <= 1 : r == row; }
     }
 
@@ -156,9 +210,14 @@ public class Game {
     public Game(int level, long seed) {
         this.level = level;
         rng = new Random(seed);
-        budget = level == ENDLESS ? Integer.MAX_VALUE : BUDGET[level];
+        int b = book(level);
+        if (level == ENDLESS) budget = Integer.MAX_VALUE;
+        else if (b == 0) budget = BUDGET[level];
+        else budget = isBossLevel(level) ? 55 + b * 6 : 66 + page(level) * 6 + b * 8;
+        if (b == 4) palay = 225;
+        else if (b > 0) palay = 175;
         pool = monstersFor(level);
-        show("Place Palay first! Monsters are coming...");
+        show(b == 0 ? "Place Palay first! Monsters are coming..." : BOOK_TWIST[b]);
     }
 
     public float progress() {
@@ -214,7 +273,7 @@ public class Game {
         }
         cleanUp();
         if (!lost && level != ENDLESS && spawnedPoints >= budget && monsters.isEmpty()
-                && (level != LEVELS || bossSpawned)) {
+                && (!isBossLevel(level) || bossSpawned)) {
             won = true;
             sounds.add(S_WIN);
         }
@@ -222,7 +281,7 @@ public class Game {
 
     private void updateSpawns(float dt) {
         if (spawnedPoints >= budget) {
-            if (level == LEVELS && !bossSpawned) spawnBoss();
+            if (isBossLevel(level) && !bossSpawned) spawnBoss();
             return;
         }
         nextSpawn -= dt;
@@ -238,16 +297,17 @@ public class Game {
         } else if (wave == 1 && spawnedPoints >= budget * 82 / 100) {
             wave = 2; big = true; show("Final attack!");
         }
-        int group = big ? 3 + Math.min(level == ENDLESS ? wave : level / 3, 6) : 1;
+        int group = big ? 3 + Math.min(level == ENDLESS ? wave : page(level) / 3 + book(level) / 2, 6) : 1;
         for (int i = 0; i < group && spawnedPoints < budget; i++) {
             // The newest monster appears first in the big group so the player meets it.
-            int type = big && i == 0 && level != ENDLESS && level != LEVELS ? NEW_MONSTER[level] : pickType();
+            int type = big && i == 0 && level != ENDLESS && !isBossLevel(level) ? newestMonster(level) : pickType();
             spawn(type, 9.3f + i * .35f);
         }
         float gap;
         if (level == ENDLESS) gap = Math.max(1.8f, 10 - time / 40);
-        else gap = 11f - level * .45f - progress() * 4f;
-        sounds.add(big ? S_WARNING : S_GROAN);
+        else if (book(level) == 0) gap = 11f - level * .45f - progress() * 4f;
+        else gap = 7.6f - page(level) * .18f - book(level) * .25f - progress() * 2.5f;
+        if (big) sounds.add(S_WARNING);
         nextSpawn = Math.max(2.2f, gap) * (.8f + rng.nextFloat() * .4f);
         if (big) nextSpawn += 8;
     }
@@ -256,7 +316,7 @@ public class Game {
         for (int tries = 0; tries < 20; tries++) {
             int t = pool.get(rng.nextInt(pool.size()));
             // Strong monsters stay away from the start of a level.
-            float early = level == ENDLESS ? time / 30 : progress() * 12;
+            float early = level == ENDLESS ? time / 30 : progress() * 12 + book(level);
             if (M_WEIGHT[t] <= 1 + early && (M_WEIGHT[t] < 6 || rng.nextFloat() < .5f)) return t;
         }
         return ASWANG;
@@ -269,15 +329,33 @@ public class Game {
         Monster m = new Monster(type, row, x);
         // Endless Night: monsters grow tougher the longer you survive.
         if (level == ENDLESS) m.hp *= 1 + time / 400;
+        toughen(m);
+        sounds.add(S_MONSTER + type);
         monsters.add(m);
         spawnedPoints += M_WEIGHT[type];
     }
 
+    private static final float[] HP_SCALE = {1, 1.12f, 1.14f, 1.18f, 1.32f};
+
+    private void toughen(Monster m) {
+        int b = book(level);
+        m.hp *= HP_SCALE[b];
+        m.maxHp = m.hp;
+        if (b == 3) m.speed = 1.12f;
+        if (b == 4) m.speed = 1.06f;
+    }
+
     private void spawnBoss() {
         bossSpawned = true;
-        monsters.add(new Monster(BAKUNAWA, 2, 9.6f));
-        show("BAKUNAWA has risen!");
-        sounds.add(S_ROAR);
+        int b = book(level);
+        Monster m = new Monster(BOSS_TYPE[b], 2, 9.6f);
+        m.boss = true;
+        if (m.type != BAKUNAWA) m.hp = b == 1 ? 4500 : b == 2 ? 3800 : 4000;
+        else if (b == 4) m.hp = 3800;
+        m.maxHp = m.hp;
+        monsters.add(m);
+        show(BOSS_NAME[b] + " has risen!");
+        sounds.add(S_MONSTER + m.type);
     }
 
     private void updateDrops(float dt) {
@@ -285,7 +363,7 @@ public class Game {
         if (nextSky <= 0) {
             float x = .5f + rng.nextFloat() * 8;
             drops.add(new Drop(x, -1f, .5f + rng.nextFloat() * 4));
-            nextSky = 8;
+            nextSky = book(level) == 1 ? 6 : 8;
         }
         for (int i = drops.size() - 1; i >= 0; i--) {
             Drop d = drops.get(i);
@@ -326,12 +404,12 @@ public class Game {
                 case PALAY:
                     if (d.timer <= 0) {
                         drops.add(new Drop(x + .2f, d.row + .1f, d.row + .65f));
-                        d.timer = 11; d.anim = .4f;
+                        d.timer = 11; d.anim = .4f; sounds.add(S_DEFENDER + PALAY);
                     }
                     break;
                 case LOLA: {
                     Monster m = nearest(d.row, x, 1.5f, false);
-                    if (m != null && d.timer <= 0) { damage(m, 35); sounds.add(S_SWEEP); d.timer = .9f; d.anim = .25f; }
+                    if (m != null && d.timer <= 0) { damage(m, 35); sounds.add(S_DEFENDER + LOLA); d.timer = .9f; d.anim = .25f; }
                     break;
                 }
                 case ASIN: case KALAMANSI: case TIRADOR: case SINIGANG: {
@@ -344,7 +422,7 @@ public class Game {
                     else if (d.type == TIRADOR) { s = new Shot(2, d.row, x, 90); d.timer = 2.4f; }
                     else { s = new Shot(3, d.row, x, 65); d.timer = 2.6f; s.targetX = Math.max(x, m.x - .2f); }
                     shots.add(s);
-                    sounds.add(S_SHOOT);
+                    if (d.type != SINIGANG) sounds.add(S_DEFENDER + d.type);
                     d.anim = .25f;
                     break;
                 }
@@ -352,7 +430,7 @@ public class Game {
                     if (d.timer <= 0 && nearest(d.row, x, 10, true) != null) {
                         for (Monster m : monsters)
                             if (targetable(m) && m.inRow(d.row) && m.x > x - .6f) damage(m, 22);
-                        effects.add(new Effect(3, d.row, x)); sounds.add(S_LIGHT);
+                        effects.add(new Effect(3, d.row, x)); sounds.add(S_DEFENDER + PAROL);
                         d.timer = 2.2f; d.anim = .3f;
                     }
                     break;
@@ -367,7 +445,7 @@ public class Game {
                         for (int r = d.row - 1; r <= d.row + 1; r++) if (m.inRow(r)) inRows = true;
                         if (inRows && Math.abs(m.x - x) < 1.7f) damage(m, 1400);
                     }
-                    effects.add(new Effect(0, d.row, x)); sounds.add(S_BOOM);
+                    effects.add(new Effect(0, d.row, x)); sounds.add(S_DEFENDER + SILI);
                     d.hp = 0;
                     break;
                 }
@@ -381,7 +459,7 @@ public class Game {
                                 healed = true;
                             }
                         }
-                        if (healed) { effects.add(new Effect(4, d.row, x)); sounds.add(S_HEAL); d.anim = .3f; }
+                        if (healed) { effects.add(new Effect(4, d.row, x)); sounds.add(S_DEFENDER + ALBULARYO); d.anim = .3f; }
                         d.timer = 3;
                     }
                     break;
@@ -390,17 +468,17 @@ public class Game {
                         boolean any = false;
                         for (Monster m : monsters) {
                             if (m.x < 9.2f && Math.abs(m.row - d.row) <= 1) {
-                                m.stun = m.type == BAKUNAWA ? 1.5f : 4; damage(m, 20); any = true;
+                                m.stun = m.isBoss() ? 1.5f : 4; damage(m, 20); any = true;
                             }
                         }
-                        if (any) { effects.add(new Effect(1, d.row, x)); sounds.add(S_BELL); d.timer = 13; d.anim = .5f; }
+                        if (any) { effects.add(new Effect(1, d.row, x)); sounds.add(S_DEFENDER + KAMPANA); d.timer = 13; d.anim = .5f; }
                     }
                     break;
                 case BUNTOT:
                     if (d.timer <= 0 && nearest(d.row, x, 2.6f, true) != null) {
                         for (Monster m : monsters)
                             if (targetable(m) && m.inRow(d.row) && m.x > x - .6f && m.x < x + 2.6f) damage(m, 90);
-                        effects.add(new Effect(2, d.row, x)); sounds.add(S_SWEEP);
+                        effects.add(new Effect(2, d.row, x)); sounds.add(S_DEFENDER + BUNTOT);
                         d.timer = 1.4f; d.anim = .3f;
                     }
                     break;
@@ -419,7 +497,7 @@ public class Game {
                     for (Monster m : monsters)
                         if (targetable(m) && !m.flies() && m.inRow(s.row) && Math.abs(m.x - s.targetX) < 1.1f)
                             damage(m, s.damage);
-                    effects.add(new Effect(5, s.row, s.targetX)); sounds.add(S_SPLASH);
+                    effects.add(new Effect(5, s.row, s.targetX)); sounds.add(S_DEFENDER + SINIGANG);
                     shots.remove(i);
                 }
                 continue;
@@ -431,7 +509,7 @@ public class Game {
                 if (Math.abs(m.x - s.x) < .35f) {
                     damage(m, s.damage);
                     sounds.add(S_HIT);
-                    if (s.kind == 1 && m.type != SANTELMO && m.type != BAKUNAWA) m.slow = 3;
+                    if (s.kind == 1 && m.type != SANTELMO && !m.isBoss()) m.slow = 3;
                     gone = true;
                     break;
                 }
@@ -454,7 +532,10 @@ public class Game {
         List<Monster> born = new ArrayList<Monster>();
         for (Monster m : monsters) {
             if (m.hp <= 0) continue;
+            float before = m.age;
             m.age += dt;
+            // Every monster calls out now and then, so you can hear who is coming.
+            if ((int) (before / 9) != (int) (m.age / 9)) sounds.add(S_MONSTER + m.type);
             m.hit = Math.max(0, m.hit - dt);
             m.slow = Math.max(0, m.slow - dt);
             m.faded = m.type == MULTO && (m.age % 5f) > 3f && !parolInLane(m.row);
@@ -464,7 +545,19 @@ public class Game {
             m.timer += dt * rate;
 
             if (m.type == NUNO && m.timer > 9 && m.x < 9) {
-                born.add(new Monster(DUWENDE, m.row, m.x - .3f));
+                Monster small = new Monster(DUWENDE, m.row, m.x - .3f);
+                toughen(small);
+                born.add(small);
+                sounds.add(S_MONSTER + DUWENDE);
+                m.timer = 0;
+            }
+
+            // The Aswang Queen and Blood Bakunawa call helpers.
+            if (m.boss && (book(level) == 2 || book(level) == 4) && m.timer > 11 && m.x < 9) {
+                Monster helper = new Monster(book(level) == 2 ? TIYANAK : SANTELMO, m.row, m.x - .5f);
+                toughen(helper);
+                born.add(helper);
+                sounds.add(S_MONSTER + helper.type);
                 m.timer = 0;
             }
 
@@ -484,7 +577,7 @@ public class Game {
                 for (int r = from; r <= to; r++) {
                     Defender d = blocking(m, r);
                     if (d == null) continue;
-                    if (m.type == TIKBALANG && !m.jumped) {
+                    if (m.type == TIKBALANG && !m.jumped && !m.boss) {
                         m.jumped = true;
                         m.x = d.col - .2f;
                         continue;
@@ -495,13 +588,14 @@ public class Game {
                         if (m.timer > 2.5f) { d.hp -= 700; m.timer = 0; sounds.add(S_BOOM); }
                     } else {
                         d.hp -= M_DPS[m.type] * dt * rate;
-                        if (!sounds.contains(S_CHOMP)) sounds.add(S_CHOMP);
+                        int bite = d.type == BAWANG ? S_DEFENDER + BAWANG : S_CHOMP;
+                        if (!sounds.contains(bite)) sounds.add(bite);
                         if (d.type == BAWANG && m.type == ASWANG) damage(m, 8 * dt);
                     }
                 }
                 if (stopped) continue;
             }
-            m.x -= M_SPEED[m.type] * dt * rate;
+            m.x -= (m.boss && m.type != BAKUNAWA ? .06f : M_SPEED[m.type] * m.speed) * dt * rate;
         }
         monsters.addAll(born);
     }
@@ -512,7 +606,7 @@ public class Game {
             if (carabao[m.row] == -1) {
                 carabao[m.row] = 0;
                 sounds.add(S_CARABAO);
-                if (m.type == BAKUNAWA) { damage(m, 1500); m.x = 5; }
+                if (m.isBoss()) { damage(m, 1500); m.x = 5; }
             } else if (carabao[m.row] == -2 && m.x < -.7f) {
                 lost = true;
                 sounds.add(S_LOSE);
@@ -522,14 +616,17 @@ public class Game {
             if (carabao[r] < 0) continue;
             carabao[r] += dt * 7;
             for (Monster m : monsters)
-                if (m.inRow(r) && m.type != BAKUNAWA && m.x < carabao[r] + .4f) m.hp = 0;
+                if (m.inRow(r) && !m.isBoss() && m.x < carabao[r] + .4f) m.hp = 0;
             if (carabao[r] > 10) carabao[r] = -2;
         }
     }
 
     private void cleanUp() {
         for (int i = monsters.size() - 1; i >= 0; i--) {
-            if (monsters.get(i).hp <= 0) { monsters.remove(i); kills++; sounds.add(S_DIE); }
+            if (monsters.get(i).hp <= 0) {
+                effects.add(new Effect(6, monsters.get(i).row, monsters.get(i).x));
+                monsters.remove(i); kills++; sounds.add(S_DIE);
+            }
         }
         for (int i = defenders.size() - 1; i >= 0; i--) {
             Defender d = defenders.get(i);
