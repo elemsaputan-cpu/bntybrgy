@@ -16,11 +16,11 @@ final class Scenery {
     private final Path path = new Path();
     private final RectF r = new RectF();
 
-    private static final int[] SKY_TOP = {0xff0b1340, 0xff14233a, 0xff0d1f2d, 0xff101a38, 0xff24061c};
-    private static final int[] SKY_LOW = {0xff5a4a9c, 0xff54728c, 0xff2f6b62, 0xff2d6a8f, 0xffb3362c};
-    private static final int[] GRASS_A = {0xff5c9e3a, 0xff4f9a5b, 0xff3f7a4e, 0xffc9a86a, 0xff7a4a55};
-    private static final int[] GRASS_B = {0xff4f8c33, 0xff43874f, 0xff356a44, 0xffbb985c, 0xff6a3f4c};
-    private static final int[] BLADE = {0xff86c753, 0xff7fd08a, 0xff6fae72, 0xffe6cf95, 0xffb56b66};
+    private static final int[] SKY_TOP = {0xff0b1340, 0xff14233a, 0xff0d1f2d, 0xff101a38, 0xff24061c, 0xff2a1845, 0xff14386b, 0xff3a1c10, 0xff06182e, 0xff1a0533};
+    private static final int[] SKY_LOW = {0xff5a4a9c, 0xff54728c, 0xff2f6b62, 0xff2d6a8f, 0xffb3362c, 0xffd9779f, 0xff7fc4e8, 0xffe09040, 0xff5b9bc4, 0xffd0452f};
+    private static final int[] GRASS_A = {0xff5c9e3a, 0xff4f9a5b, 0xff3f7a4e, 0xffc9a86a, 0xff7a4a55, 0xff6a9e5a, 0xffc9c5b8, 0xffdcae63, 0xffd8e8f2, 0xff6d5a78};
+    private static final int[] GRASS_B = {0xff4f8c33, 0xff43874f, 0xff356a44, 0xffbb985c, 0xff6a3f4c, 0xff5d8e4f, 0xffbbb6a8, 0xffcb9c52, 0xffc6dae8, 0xff5d4b68};
+    private static final int[] BLADE = {0xff86c753, 0xff7fd08a, 0xff6fae72, 0xffe6cf95, 0xffb56b66, 0xfff8bbd0, 0xff9ccc65, 0xfff0d08a, 0xffffffff, 0xffffca28};
 
     private void paint(int color) { p.setShader(null); p.setStyle(Paint.Style.FILL); p.setColor(color); }
     private void box(Canvas c, float x, float y, float w, float h, float round, int color) {
@@ -55,6 +55,11 @@ final class Scenery {
     private void hut(Canvas c, float x, float y, float s) {
         box(c, x - 30 * s, y - 2 * s, 6 * s, 28 * s, 2, 0xff4e342e);
         box(c, x + 24 * s, y - 2 * s, 6 * s, 28 * s, 2, 0xff4e342e);
+        box(c, x - 40 * s, y + 20 * s, 96 * s, 12 * s, 6, 0x60000000);
+        tri(c, x + 34 * s, y - 36 * s, x + 50 * s, y - 46 * s, x + 50 * s, y + 4 * s, 0xff6d4320);
+        tri(c, x + 34 * s, y - 36 * s, x + 34 * s, y + 12 * s, x + 50 * s, y + 4 * s, 0xff6d4320);
+        tri(c, x, y - 70 * s, x + 16 * s, y - 80 * s, x + 66 * s, y - 40 * s, 0xff5d3a1a);
+        tri(c, x, y - 70 * s, x + 50 * s, y - 30 * s, x + 66 * s, y - 40 * s, 0xff5d3a1a);
         box(c, x - 36 * s, y - 36 * s, 72 * s, 48 * s, 6 * s, 0xffb07a45);
         for (int i = 1; i < 6; i++) box(c, x - 36 * s + i * 12 * s, y - 36 * s, 2 * s, 48 * s, 1, 0x40000000);
         tri(c, x - 50 * s, y - 30 * s, x + 50 * s, y - 30 * s, x, y - 70 * s, 0xff8a5a2b);
@@ -87,6 +92,43 @@ final class Scenery {
         dot(c, tx + 6 * s, ty + 6 * s, 7 * s, 0xff795548);
     }
 
+    /** Scenery from far away lands for Books 6 to 10. */
+    private void landmark(Canvas c, int book, float x, float y, float s) {
+        box(c, x - 40 * s, y - 4 * s, 80 * s, 10 * s, 5, 0x60000000);
+        if (book == 5) { // torii gate and blossoms
+            box(c, x - 26 * s, y - 70 * s, 9 * s, 70 * s, 3, 0xffd84334);
+            box(c, x + 17 * s, y - 70 * s, 9 * s, 70 * s, 3, 0xffd84334);
+            box(c, x - 42 * s, y - 82 * s, 84 * s, 11 * s, 5, 0xffb71c1c);
+            box(c, x - 32 * s, y - 60 * s, 64 * s, 7 * s, 3, 0xffd84334);
+            for (int i = 0; i < 7; i++) dot(c, x - 36 * s + i * 12 * s, y - 94 * s - (i % 2) * 9 * s, 11 * s, 0xfff48fb1);
+        } else if (book == 6) { // marble columns
+            for (int k = -1; k <= 1; k += 2) {
+                float cx = x + k * 20 * s;
+                box(c, cx - 11 * s, y - 80 * s, 22 * s, 80 * s, 4, 0xffe8e4da);
+                box(c, cx + 3 * s, y - 80 * s, 8 * s, 80 * s, 2, 0xffbcb6a8);
+                box(c, cx - 16 * s, y - 88 * s, 32 * s, 10 * s, 3, 0xfff5f2ea);
+            }
+        } else if (book == 7) { // pyramid
+            tri(c, x - 55 * s, y, x, y - 85 * s, x + 8 * s, y, 0xffe0b060);
+            tri(c, x + 8 * s, y, x, y - 85 * s, x + 55 * s, y - 10 * s, 0xffa8762f);
+        } else if (book == 8) { // snowy pine
+            box(c, x - 6 * s, y - 20 * s, 12 * s, 22 * s, 3, 0xff4e342e);
+            for (int i = 0; i < 3; i++) {
+                float ty = y - 18 * s - i * 26 * s, half = (40 - i * 9) * s;
+                tri(c, x - half, ty, x + half, ty, x, ty - 42 * s, 0xff1f5c52);
+                tri(c, x - half * .45f, ty - 23 * s, x + half * .45f, ty - 23 * s, x, ty - 42 * s, 0xffffffff);
+            }
+        } else { // pagoda with lanterns
+            for (int i = 0; i < 3; i++) {
+                float ty = y - i * 32 * s, half = (36 - i * 7) * s;
+                box(c, x - half * .7f, ty - 28 * s, half * 1.4f, 28 * s, 3, 0xffc62828);
+                tri(c, x - half * 1.3f, ty - 24 * s, x + half * 1.3f, ty - 24 * s, x, ty - 42 * s, 0xffffb300);
+            }
+            glow(c, x - 34 * s, y - 40 * s, 18 * s, 0xb0ff7043);
+            dot(c, x - 34 * s, y - 40 * s, 8 * s, 0xffff5722);
+        }
+    }
+
     /** Full background for the menu screens. */
     void sky(Canvas c, int book) {
         gradient(c, 0, 0, 1280, 720, SKY_TOP[book], SKY_LOW[book]);
@@ -101,7 +143,10 @@ final class Scenery {
             c.drawOval(r, p);
         }
         box(c, 0, 690, 1280, 40, 0, Art.mix(GRASS_B[book], 0xff000000, .5f));
-        if (book == 3) {
+        if (book >= 5) {
+            landmark(c, book, 70, 690, 1.6f);
+            landmark(c, book, 1205, 690, 1.6f);
+        } else if (book == 3) {
             palm(c, 45, 700, 1.4f);
             palm(c, 1225, 705, 1.2f);
         } else {
@@ -120,6 +165,11 @@ final class Scenery {
                 float x = gx + col * cell, y = gy + row * cell;
                 int color = (row + col) % 2 == 0 ? GRASS_A[book] : GRASS_B[book];
                 gradient(c, x, y, cell, cell, Art.mix(color, 0xffffffff, .07f), Art.mix(color, 0xff000000, .1f));
+                // Raised block: lit top and left edges, shadowed right and front.
+                box(c, x, y, cell, 4, 1, 0x40ffffff);
+                box(c, x, y, 3, cell, 1, 0x28ffffff);
+                box(c, x, y + cell - 8, cell, 8, 2, 0x48000000);
+                box(c, x + cell - 4, y, 4, cell, 1, 0x30000000);
                 for (int i = 0; i < 9; i++) {
                     float bx = x + 10 + rng.nextInt((int) cell - 20), by = y + 14 + rng.nextInt((int) cell - 22);
                     tri(c, bx - 4, by, bx - 1, by, bx - 6, by - 9, BLADE[book]);
@@ -146,7 +196,10 @@ final class Scenery {
         for (int row = 0; row < 5; row++) hut(c, 55, gy + row * cell + 78, .92f);
         for (float y = gy; y < bottom; y += 38) box(c, gx - 8, y, 9, 34, 4, 0xffcfa85a);
         // Far side.
-        if (book == 3) {
+        if (book >= 5) {
+            gradient(c, right, gy, 1280 - right, bottom - gy, Art.mix(SKY_LOW[book], 0xff000000, .55f), Art.mix(SKY_TOP[book], 0xff000000, .3f));
+            for (int i = 0; i < 3; i++) landmark(c, book, right + 40, gy + 160 + i * 180, .8f);
+        } else if (book == 3) {
             gradient(c, right, gy, 1280 - right, bottom - gy, 0xff2a7fa6, 0xff0e3a5c);
             for (int i = 0; i < 24; i++) box(c, right + 8 + rng.nextInt(40), gy + i * 24, 22, 4, 2, 0x70ffffff);
             palm(c, right + 45, gy + 130, .75f);
@@ -167,6 +220,10 @@ final class Scenery {
             if (book == 4) y = 700 - (t * 30 + i * 90) % 580;
             float a = .5f + .5f * (float) Math.sin(t * 2 + i * 1.7f);
             int color = book == 4 ? 0xff7043 : 0xfff59d;
+            if (book == 5) { x = (x + t * 40) % 1280; y = 130 + (t * 50 + i * 90) % 590; color = 0xf8bbd0; a = 1; }
+            if (book == 7) { x = 1280 - (t * 260 + i * 130) % 1300; color = 0xffcc80; }
+            if (book == 8) { y = 130 + (t * 60 + i * 90) % 590; color = 0xffffff; a = 1; }
+            if (book == 9) { y = 700 - (t * 45 + i * 90) % 580; color = 0xff7043; }
             dot(c, x, y, 9, ((int) (a * 45) << 24) | color);
             dot(c, x, y, 3, ((int) (a * 220) << 24) | color);
         }

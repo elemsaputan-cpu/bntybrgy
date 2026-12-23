@@ -12,25 +12,33 @@ final class Sound {
     private final SoundPool pool;
     private final int[] ids = new int[Game.SOUND_NAMES.length];
     private final long[] lastPlayed = new long[Game.SOUND_NAMES.length];
-    private final MediaPlayer music;
+    private final Context context;
+    private MediaPlayer music;
+    private String track = "";
     private boolean active = true;
-    boolean effectsOn, musicOn;
+    float effects, musicLevel;
 
     Sound(Context context, SharedPreferences prefs) {
+        this.context = context;
         this.prefs = prefs;
-        effectsOn = prefs.getBoolean("effects", true);
-        musicOn = prefs.getBoolean("music", true);
+        effects = prefs.getFloat("effectsVolume", prefs.getBoolean("effects", true) ? .9f : 0);
+        musicLevel = prefs.getFloat("musicVolume", prefs.getBoolean("music", true) ? .5f : 0);
         pool = new SoundPool.Builder().setMaxStreams(12)
                 .setAudioAttributes(new AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_GAME)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
                 .build();
         for (int i = 0; i < ids.length; i++) ids[i] = pool.load(context, raw(context, Game.SOUND_NAMES[i]), 1);
-        music = MediaPlayer.create(context, raw(context, "music"));
-        if (music != null) {
-            music.setLooping(true);
-            music.setVolume(.22f, .22f);
-        }
+        play("music");
+    }
+
+    /** Switches the background music. */
+    void play(String name) {
+        if (name.equals(track)) return;
+        track = name;
+        if (music != null) music.release();
+        music = MediaPlayer.create(context, raw(context, name));
+        if (music != null) music.setLooping(true);
         update();
     }
 
@@ -39,7 +47,7 @@ final class Sound {
     }
 
     void play(int sound) {
-        if (!effectsOn || !active) return;
+        if (effects <= 0 || !active) return;
         long now = System.currentTimeMillis();
         // Many characters act at once; do not stack the same noise.
         boolean voice = sound >= Game.S_MONSTER;
@@ -49,18 +57,14 @@ final class Sound {
         if (now - lastPlayed[sound] < gap) return;
         lastPlayed[sound] = now;
         // Monster voices matter most, then defenders, then small noises.
-        float volume = voice ? 1f : sound == Game.S_HIT || sound == Game.S_CHOMP || sound == Game.S_DIE ? .5f : .85f;
+        float volume = effects * (voice ? 1f : sound == Game.S_HIT || sound == Game.S_CHOMP || sound == Game.S_DIE ? .5f : .85f);
         pool.play(ids[sound], volume, volume, voice ? 3 : sound >= Game.S_DEFENDER ? 2 : 1, 0, 1);
     }
 
-    void toggleEffects() {
-        effectsOn = !effectsOn;
-        prefs.edit().putBoolean("effects", effectsOn).apply();
-    }
-
-    void toggleMusic() {
-        musicOn = !musicOn;
-        prefs.edit().putBoolean("music", musicOn).apply();
+    void setVolumes(float newMusic, float newEffects) {
+        musicLevel = Math.max(0, Math.min(1, newMusic));
+        effects = Math.max(0, Math.min(1, newEffects));
+        prefs.edit().putFloat("musicVolume", musicLevel).putFloat("effectsVolume", effects).apply();
         update();
     }
 
@@ -73,7 +77,8 @@ final class Sound {
 
     private void update() {
         if (music == null) return;
-        if (musicOn && active) {
+        music.setVolume(musicLevel * .55f, musicLevel * .55f);
+        if (musicLevel > 0 && active) {
             if (!music.isPlaying()) music.start();
         } else if (music.isPlaying()) {
             music.pause();

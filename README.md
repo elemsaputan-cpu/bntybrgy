@@ -1,6 +1,7 @@
 # Bantay Barangay
 
-A lane-defense game for Android with Filipino folklore monsters. 5 books of 12 levels, plus Endless Night.
+A lane-defense game for Android with Filipino folklore and legends from around the world.
+10 books of 12 levels, 46 defenders, 63 monsters, Endless Night and a Barangay Hall of trophies.
 
 ## Get the APK
 1. Open the **Actions** tab of this repository.
@@ -8,14 +9,14 @@ A lane-defense game for Android with Filipino folklore monsters. 5 books of 12 l
 3. Under **Artifacts**, download **BantayBarangay-APK** and unzip it.
 4. Open `BantayBarangay.apk` on your phone and allow installing from that source.
 
-## How to play
-- Tap a defender card, then tap a tile to place it.
-- Tap rice grains to collect palay (they also collect themselves after a few seconds).
-- Each lane has one carabao that saves you once.
+## Developer code
+Settings > Developer code: `KAPITAN2026` unlocks every level. `RESTORE` brings back your own progress.
 
 ## Files
-- `src/` game code (`Game.java` rules, `Art.java` characters, `GameView.java` screens)
-- `res/` app icon and sounds (`res/raw`)
+- `src/` game code (`Game.java` rules, `GameView.java` screens, `Art.java`, `NewArt.java`, `WorldArt.java` characters,
+  `Sprites.java` 3D lighting)
+- `tools/sounds.py` creates all sounds and music while the app is being built
+- `res/drawable/` app icon
 - `build.sh` and `.github/workflows/build.yml` build the APK
 - `debug.keystore` test signing key, so new versions install over old ones.
   It is for testing only. Do not use it to publish on the Play Store.

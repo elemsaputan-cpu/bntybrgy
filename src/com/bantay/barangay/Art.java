@@ -11,16 +11,18 @@ import java.util.HashMap;
 
 /** Original characters drawn with simple shapes. Each fits a box of about 100 x 100 around (0,0). */
 final class Art {
-    private static final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private static final Path path = new Path();
-    private static final RectF box = new RectF();
+    static final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+    static final Path path = new Path();
+    static final RectF box = new RectF();
 
-    private static final int INK = 0xff2b1b2e;
+    static final int INK = 0xff2b1b2e;
     private static final HashMap<String, LinearGradient> shades = new HashMap<String, LinearGradient>();
     private static boolean blink;
+    /** Set while pictures are prepared, so walk frames never blink by accident. */
+    static boolean baking;
 
-    private static void fill(int color) { p.setShader(null); p.setStyle(Paint.Style.FILL); p.setColor(color); }
-    private static void line(int color, float w) {
+    static void fill(int color) { p.setShader(null); p.setStyle(Paint.Style.FILL); p.setColor(color); }
+    static void line(int color, float w) {
         p.setShader(null); p.setStyle(Paint.Style.STROKE); p.setColor(color); p.setStrokeWidth(w);
         p.setStrokeCap(Paint.Cap.ROUND); p.setStrokeJoin(Paint.Join.ROUND);
     }
@@ -51,31 +53,31 @@ final class Art {
         p.setShader(g);
     }
 
-    private static void circle(Canvas c, float x, float y, float r, int color) {
+    static void circle(Canvas c, float x, float y, float r, int color) {
         if (solid(color) && r >= 7) { line(INK, 4.5f); c.drawCircle(x, y, r, p); }
         shade(color, y - r, y + r); c.drawCircle(x, y, r, p);
     }
-    private static void oval(Canvas c, float l, float t, float r, float b, int color) {
+    static void oval(Canvas c, float l, float t, float r, float b, int color) {
         box.set(l, t, r, b);
         if (solid(color) && b - t >= 9) { line(INK, 4.5f); c.drawOval(box, p); }
         shade(color, t, b); c.drawOval(box, p);
     }
-    private static void rect(Canvas c, float l, float t, float r, float b, float round, int color) {
+    static void rect(Canvas c, float l, float t, float r, float b, float round, int color) {
         box.set(l, t, r, b);
         if (solid(color) && b - t >= 7) { line(INK, 4.5f); c.drawRoundRect(box, round, round, p); }
         shade(color, t, b); c.drawRoundRect(box, round, round, p);
     }
-    private static void stroke(Canvas c, float x1, float y1, float x2, float y2, float w, int color) {
+    static void stroke(Canvas c, float x1, float y1, float x2, float y2, float w, int color) {
         if (solid(color) && w >= 4) { line(INK, w + 4); c.drawLine(x1, y1, x2, y2, p); }
         line(color, w); c.drawLine(x1, y1, x2, y2, p);
     }
-    private static void tri(Canvas c, float x1, float y1, float x2, float y2, float x3, float y3, int color) {
+    static void tri(Canvas c, float x1, float y1, float x2, float y2, float x3, float y3, int color) {
         path.reset(); path.moveTo(x1, y1); path.lineTo(x2, y2); path.lineTo(x3, y3); path.close();
         float top = Math.min(y1, Math.min(y2, y3)), bottom = Math.max(y1, Math.max(y2, y3));
         if (solid(color) && bottom - top >= 8) { line(INK, 4.5f); c.drawPath(path, p); }
         shade(color, top, bottom); c.drawPath(path, p);
     }
-    private static void eye(Canvas c, float x, float y, float r, int white, int pupil) {
+    static void eye(Canvas c, float x, float y, float r, int white, int pupil) {
         if (blink) { line(INK, 3); c.drawLine(x - r, y, x + r, y, p); return; }
         line(INK, 2.5f); c.drawCircle(x, y, r, p);
         fill(white); c.drawCircle(x, y, r, p);
@@ -83,10 +85,10 @@ final class Art {
         fill(0xffffffff); c.drawCircle(x - r * .22f, y - r * .25f, r * .24f, p);
         c.drawCircle(x + r * .25f, y + r * .28f, r * .1f, p);
     }
-    private static void eyes(Canvas c, float x, float y, float gap, float r, int white, int pupil) {
+    static void eyes(Canvas c, float x, float y, float gap, float r, int white, int pupil) {
         eye(c, x - gap, y, r * 1.12f, white, pupil); eye(c, x + gap, y, r * 1.12f, white, pupil);
     }
-    private static void smile(Canvas c, float x, float y, float w, int color) {
+    static void smile(Canvas c, float x, float y, float w, int color) {
         fill(0x70ff5c8a);
         c.drawCircle(x - w * 1.9f, y - 2, w * .55f, p); c.drawCircle(x + w * 1.9f, y - 2, w * .55f, p);
         line(color, 3); box.set(x - w, y - w, x + w, y + w * .6f); c.drawArc(box, 20, 140, false, p);
@@ -220,7 +222,7 @@ final class Art {
                 circle(c, 0, 40, 8, 0xff5d4037);
                 eyes(c, 0, -6, 10, 6, 0xffffffff, 0xff3e2723);
                 break;
-            default: // Buntot Pagi
+            case Game.BUNTOT:
                 rect(c, -28, -6, 14, 42, 14, 0xff37474f);
                 circle(c, -8, -22, 20, 0xffb57f58);
                 rect(c, -30, -36, 14, -28, 3, 0xffd32f2f);
@@ -229,6 +231,9 @@ final class Art {
                 path.cubicTo(30, -60 + kick * 8, 50, 40 - kick * 6, 46 + kick, -20);
                 c.drawPath(path, p);
                 for (int i = 0; i < 3; i++) circle(c, 24 + i * 8, -10, 2.5f, 0xffeeeeee);
+                break;
+            default:
+                NewArt.defender(c, type, t, bob, anim);
                 break;
         }
         blink = false;
@@ -243,7 +248,7 @@ final class Art {
         float bob = (float) Math.sin(t * 4) * 3;
         if (type != Game.BAKUNAWA) oval(c, -30, 38, 30, 50, 0x50000000);
         if (type != Game.BAKUNAWA && type != Game.MULTO) c.rotate((float) Math.sin(t * 7) * 3.5f, 0, 44);
-        blink = (t + type) % 4.3f < .12f;
+        blink = !baking && (t + type) % 4.3f < .12f;
         switch (type) {
             case Game.ASWANG:
                 stroke(c, -8, 20, -8 - step, 44, 9, 0xff263238);
@@ -375,7 +380,7 @@ final class Art {
                 tri(c, -20, -28, -10, -20, -26, -8, 0xfffff3e0);
                 stroke(c, 30, -6, 46, -44 + bob, 14, 0xff6d4c41);
                 break;
-            default: // Bakunawa
+            case Game.BAKUNAWA:
                 for (int i = 7; i >= 0; i--) {
                     float bx = i * 16 - 10, by = (float) Math.sin(t * 2 + i) * 22;
                     circle(c, bx, by, 30 - i * 2, i % 2 == 0 ? 0xff00695c : 0xff00897b);
@@ -387,6 +392,9 @@ final class Art {
                 oval(c, -68, 6 + bob * 3, -18, 32 + bob * 3, 0xff4a0000);
                 for (int i = 0; i < 4; i++)
                     tri(c, -62 + i * 11, 9 + bob * 3, -54 + i * 11, 9 + bob * 3, -58 + i * 11, 20 + bob * 3, 0xffffffff);
+                break;
+            default:
+                NewArt.monster(c, type, t, step, bob);
                 break;
         }
         blink = false;
@@ -404,6 +412,16 @@ final class Art {
         c.restore();
     }
 
+    private static void horns(Canvas c, int color, float width) {
+        line(color, width);
+        path.reset();
+        path.moveTo(24, -20);
+        path.cubicTo(6, -18, -6, -28, 0, -48);
+        path.moveTo(44, -20);
+        path.cubicTo(62, -18, 74, -28, 68, -48);
+        c.drawPath(path, p);
+    }
+
     /** The carabao that saves each lane once. It trots when charging. */
     static void carabao(Canvas c, float x, float y, float t, boolean running) {
         c.save();
@@ -414,8 +432,8 @@ final class Art {
         stroke(c, 8, 18, 8 + step, 34, 10, 0xff455a64);
         stroke(c, -32, 2, -42, 20 + step, 5, 0xff455a64);
         oval(c, -36, -14, 24, 28, 0xff78909c);
-        line(INK, 11); box.set(8, -46, 60, -8); c.drawArc(box, 180, 180, false, p);
-        line(0xfff5e9d0, 6); c.drawArc(box, 180, 180, false, p);
+        horns(c, INK, 11);
+        horns(c, 0xfff5e9d0, 6);
         circle(c, 34, -8, 19, 0xff90a4ae);
         oval(c, 26, -2, 52, 16, 0xffb0bec5);
         fill(INK); c.drawCircle(38, 7, 2.4f, p); c.drawCircle(47, 7, 2.4f, p);
