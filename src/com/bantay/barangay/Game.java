@@ -57,6 +57,12 @@ public class Game {
             "Laughing giant who smashes defenders.",
             "The moon-eating serpent. Fills three lanes!"};
 
+    // ---------- Sounds (files in res/raw) ----------
+    public static final String[] SOUND_NAMES = {"click", "place", "remove", "collect", "shoot", "hit", "sweep", "splash", "boom", "bell", "light", "heal", "chomp", "die", "groan", "warning", "roar", "carabao", "win", "lose"};
+    public static final int S_CLICK = 0, S_PLACE = 1, S_REMOVE = 2, S_COLLECT = 3, S_SHOOT = 4, S_HIT = 5, S_SWEEP = 6, S_SPLASH = 7, S_BOOM = 8, S_BELL = 9, S_LIGHT = 10, S_HEAL = 11, S_CHOMP = 12, S_DIE = 13, S_GROAN = 14, S_WARNING = 15, S_ROAR = 16, S_CARABAO = 17, S_WIN = 18, S_LOSE = 19;
+    /** Sounds waiting to be played; the screen empties this list every frame. */
+    public final List<Integer> sounds = new ArrayList<Integer>();
+
     // ---------- Levels ----------
     public static final int LEVELS = 12, ENDLESS = 0;
     public static final String[] LEVEL_NAME = {"Endless Night", "First Night", "Crying in the Dark", "Little People",
@@ -173,17 +179,22 @@ public class Game {
         defenders.add(d);
         palay -= D_COST[type];
         cooldown[type] = D_RECHARGE[type];
+        sounds.add(S_PLACE);
         return true;
     }
 
     public void remove(int row, int col) {
         if (row < 0 || row >= ROWS || col < 0 || col >= COLS || grid[row][col] == null) return;
+        sounds.add(S_REMOVE);
         defenders.remove(grid[row][col]);
         grid[row][col] = null;
     }
 
     public void collect(Drop d) {
-        if (drops.remove(d)) palay += 25;
+        if (drops.remove(d)) {
+            palay += 25;
+            sounds.add(S_COLLECT);
+        }
     }
 
     public void update(float dt) {
@@ -203,7 +214,10 @@ public class Game {
         }
         cleanUp();
         if (!lost && level != ENDLESS && spawnedPoints >= budget && monsters.isEmpty()
-                && (level != LEVELS || bossSpawned)) won = true;
+                && (level != LEVELS || bossSpawned)) {
+            won = true;
+            sounds.add(S_WIN);
+        }
     }
 
     private void updateSpawns(float dt) {
@@ -233,6 +247,7 @@ public class Game {
         float gap;
         if (level == ENDLESS) gap = Math.max(1.8f, 10 - time / 40);
         else gap = 11f - level * .45f - progress() * 4f;
+        sounds.add(big ? S_WARNING : S_GROAN);
         nextSpawn = Math.max(2.2f, gap) * (.8f + rng.nextFloat() * .4f);
         if (big) nextSpawn += 8;
     }
@@ -262,6 +277,7 @@ public class Game {
         bossSpawned = true;
         monsters.add(new Monster(BAKUNAWA, 2, 9.6f));
         show("BAKUNAWA has risen!");
+        sounds.add(S_ROAR);
     }
 
     private void updateDrops(float dt) {
@@ -315,7 +331,7 @@ public class Game {
                     break;
                 case LOLA: {
                     Monster m = nearest(d.row, x, 1.5f, false);
-                    if (m != null && d.timer <= 0) { damage(m, 35); d.timer = .9f; d.anim = .25f; }
+                    if (m != null && d.timer <= 0) { damage(m, 35); sounds.add(S_SWEEP); d.timer = .9f; d.anim = .25f; }
                     break;
                 }
                 case ASIN: case KALAMANSI: case TIRADOR: case SINIGANG: {
@@ -328,6 +344,7 @@ public class Game {
                     else if (d.type == TIRADOR) { s = new Shot(2, d.row, x, 90); d.timer = 2.4f; }
                     else { s = new Shot(3, d.row, x, 65); d.timer = 2.6f; s.targetX = Math.max(x, m.x - .2f); }
                     shots.add(s);
+                    sounds.add(S_SHOOT);
                     d.anim = .25f;
                     break;
                 }
@@ -335,7 +352,7 @@ public class Game {
                     if (d.timer <= 0 && nearest(d.row, x, 10, true) != null) {
                         for (Monster m : monsters)
                             if (targetable(m) && m.inRow(d.row) && m.x > x - .6f) damage(m, 22);
-                        effects.add(new Effect(3, d.row, x));
+                        effects.add(new Effect(3, d.row, x)); sounds.add(S_LIGHT);
                         d.timer = 2.2f; d.anim = .3f;
                     }
                     break;
@@ -350,7 +367,7 @@ public class Game {
                         for (int r = d.row - 1; r <= d.row + 1; r++) if (m.inRow(r)) inRows = true;
                         if (inRows && Math.abs(m.x - x) < 1.7f) damage(m, 1400);
                     }
-                    effects.add(new Effect(0, d.row, x));
+                    effects.add(new Effect(0, d.row, x)); sounds.add(S_BOOM);
                     d.hp = 0;
                     break;
                 }
@@ -364,7 +381,7 @@ public class Game {
                                 healed = true;
                             }
                         }
-                        if (healed) { effects.add(new Effect(4, d.row, x)); d.anim = .3f; }
+                        if (healed) { effects.add(new Effect(4, d.row, x)); sounds.add(S_HEAL); d.anim = .3f; }
                         d.timer = 3;
                     }
                     break;
@@ -376,14 +393,14 @@ public class Game {
                                 m.stun = m.type == BAKUNAWA ? 1.5f : 4; damage(m, 20); any = true;
                             }
                         }
-                        if (any) { effects.add(new Effect(1, d.row, x)); d.timer = 13; d.anim = .5f; }
+                        if (any) { effects.add(new Effect(1, d.row, x)); sounds.add(S_BELL); d.timer = 13; d.anim = .5f; }
                     }
                     break;
                 case BUNTOT:
                     if (d.timer <= 0 && nearest(d.row, x, 2.6f, true) != null) {
                         for (Monster m : monsters)
                             if (targetable(m) && m.inRow(d.row) && m.x > x - .6f && m.x < x + 2.6f) damage(m, 90);
-                        effects.add(new Effect(2, d.row, x));
+                        effects.add(new Effect(2, d.row, x)); sounds.add(S_SWEEP);
                         d.timer = 1.4f; d.anim = .3f;
                     }
                     break;
@@ -402,7 +419,7 @@ public class Game {
                     for (Monster m : monsters)
                         if (targetable(m) && !m.flies() && m.inRow(s.row) && Math.abs(m.x - s.targetX) < 1.1f)
                             damage(m, s.damage);
-                    effects.add(new Effect(5, s.row, s.targetX));
+                    effects.add(new Effect(5, s.row, s.targetX)); sounds.add(S_SPLASH);
                     shots.remove(i);
                 }
                 continue;
@@ -413,6 +430,7 @@ public class Game {
                 if (!targetable(m) || !m.inRow(s.row) || (m.flies() && !air)) continue;
                 if (Math.abs(m.x - s.x) < .35f) {
                     damage(m, s.damage);
+                    sounds.add(S_HIT);
                     if (s.kind == 1 && m.type != SANTELMO && m.type != BAKUNAWA) m.slow = 3;
                     gone = true;
                     break;
@@ -474,9 +492,10 @@ public class Game {
                     stopped = true;
                     m.eating = true;
                     if (m.type == BUNGISNGIS) {
-                        if (m.timer > 2.5f) { d.hp -= 700; m.timer = 0; }
+                        if (m.timer > 2.5f) { d.hp -= 700; m.timer = 0; sounds.add(S_BOOM); }
                     } else {
                         d.hp -= M_DPS[m.type] * dt * rate;
+                        if (!sounds.contains(S_CHOMP)) sounds.add(S_CHOMP);
                         if (d.type == BAWANG && m.type == ASWANG) damage(m, 8 * dt);
                     }
                 }
@@ -492,9 +511,11 @@ public class Game {
             if (m.hp <= 0 || m.x > -.25f) continue;
             if (carabao[m.row] == -1) {
                 carabao[m.row] = 0;
+                sounds.add(S_CARABAO);
                 if (m.type == BAKUNAWA) { damage(m, 1500); m.x = 5; }
             } else if (carabao[m.row] == -2 && m.x < -.7f) {
                 lost = true;
+                sounds.add(S_LOSE);
             }
         }
         for (int r = 0; r < ROWS; r++) {
@@ -508,7 +529,7 @@ public class Game {
 
     private void cleanUp() {
         for (int i = monsters.size() - 1; i >= 0; i--) {
-            if (monsters.get(i).hp <= 0) { monsters.remove(i); kills++; }
+            if (monsters.get(i).hp <= 0) { monsters.remove(i); kills++; sounds.add(S_DIE); }
         }
         for (int i = defenders.size() - 1; i >= 0; i--) {
             Defender d = defenders.get(i);

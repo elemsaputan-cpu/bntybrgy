@@ -15,7 +15,7 @@ A lane-defense game for Android with Filipino folklore monsters.
 
 ## Files
 - `src/` game code (`Game.java` rules, `Art.java` characters, `GameView.java` screens)
-- `res/` app icon
+- `res/` app icon and sounds (`res/raw`)
 - `build.sh` and `.github/workflows/build.yml` build the APK
 - `debug.keystore` test signing key, so new versions install over old ones.
   It is for testing only. Do not use it to publish on the Play Store.

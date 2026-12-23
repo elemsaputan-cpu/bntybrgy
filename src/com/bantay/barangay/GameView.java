@@ -22,6 +22,7 @@ public class GameView extends View {
     private final RectF r = new RectF();
     private final SharedPreferences prefs;
     private final List<Integer> picked = new ArrayList<Integer>();
+    private final Sound sound;
     private Game game;
     private int screen = MENU, level = 1, selected = -1, guidePage = 0;
     private boolean paused, fast, resultSaved;
@@ -31,9 +32,18 @@ public class GameView extends View {
     public GameView(Context context) {
         super(context);
         prefs = context.getSharedPreferences("save", Context.MODE_PRIVATE);
+        sound = new Sound(context, prefs);
     }
 
-    void pause() { if (screen == PLAY) paused = true; }
+    void pause() {
+        if (screen == PLAY) paused = true;
+        sound.setActive(false);
+    }
+
+    void resume() {
+        last = 0;
+        sound.setActive(true);
+    }
 
     boolean back() {
         if (screen == PLAY && !game.won && !game.lost) paused = !paused;
@@ -100,6 +110,11 @@ public class GameView extends View {
             if ((game.won || game.lost) && !resultSaved) saveResult();
         }
 
+        if (game != null) {
+            for (int s : game.sounds) sound.play(s);
+            game.sounds.clear();
+        }
+
         scale = Math.min(getWidth() / W, getHeight() / H);
         offX = (getWidth() - W * scale) / 2;
         offY = (getHeight() - H * scale) / 2;
@@ -138,11 +153,18 @@ public class GameView extends View {
             text(c, "Level " + i, x + 127, y + 45, 34, ok ? 0xffffffff : 0xff78909c, true);
             text(c, ok ? Game.LEVEL_NAME[i] : "Locked", x + 127, y + 80, 22, ok ? 0xffc8e6c9 : 0xff78909c, true);
         }
-        button(c, "Monster & Defender Guide", 100, 600, 420, 80, 0xff6a1b9a);
+        button(c, "Guide", 100, 600, 200, 80, 0xff6a1b9a);
+        soundButtons(c, 900, 600, 135, 10, "Music", "Sound");
         boolean endless = open >= 6;
         int best = prefs.getInt("best", 0);
         button(c, !endless ? "Endless: reach Level 6" : "Endless Night" + (best > 0 ? "  (best " + best / 60 + "m " + best % 60 + "s)" : ""),
-                660, 600, 520, 80, endless ? 0xffc62828 : 0xff37474f);
+                320, 600, 560, 80, endless ? 0xffc62828 : 0xff37474f);
+    }
+
+    private void soundButtons(Canvas c, float x, float y, float w, float gap, String music, String effects) {
+        button(c, music + (sound.musicOn ? " \u266A" : " X"), x, y, w, 80, sound.musicOn ? 0xff00838f : 0xff455a64);
+        button(c, effects + (sound.effectsOn ? " \u266A" : " X"), x + w + gap, y, w, 80,
+                sound.effectsOn ? 0xff00838f : 0xff455a64);
     }
 
     private void openPick(int chosen) {
@@ -331,6 +353,8 @@ public class GameView extends View {
             int t = Game.unlockedCount(level + 1) - 1;
             Art.defender(c, t, 640, 275, 90, clock, 0);
             text(c, "New defender: " + Game.D_NAME[t], 640, 355, 28, 0xffa5d6a7, true);
+        } else if (paused && !game.won && !game.lost) {
+            soundButtons(c, 440, 265, 190, 20, "Music", "Sound");
         } else {
             text(c, "Monsters defeated: " + game.kills, 640, 300, 30, 0xffffffff, true);
         }
@@ -372,16 +396,20 @@ public class GameView extends View {
 
     private void tap(float x, float y) {
         if (screen == MENU) {
+            if (in(x, y, 900, 600, 135, 80)) { sound.toggleMusic(); return; }
+            if (in(x, y, 1045, 600, 135, 80)) { sound.toggleEffects(); sound.play(Game.S_CLICK); return; }
             int open = unlockedLevel();
             for (int i = 1; i <= Math.min(open, Game.LEVELS); i++)
                 if (in(x, y, 100 + ((i - 1) % 4) * 275, 200 + ((i - 1) / 4) * 125, 255, 105)) openPick(i);
-            if (screen != MENU) return;
-            if (in(x, y, 100, 600, 420, 80)) { guidePage = 0; screen = GUIDE; }
-            else if (open >= 6 && in(x, y, 660, 600, 520, 80)) openPick(Game.ENDLESS);
+            if (screen != MENU) { sound.play(Game.S_CLICK); return; }
+            if (in(x, y, 100, 600, 200, 80)) { guidePage = 0; screen = GUIDE; sound.play(Game.S_CLICK); }
+            else if (open >= 6 && in(x, y, 320, 600, 560, 80)) { openPick(Game.ENDLESS); sound.play(Game.S_CLICK); }
         } else if (screen == GUIDE) {
+            sound.play(Game.S_CLICK);
             if (in(x, y, 40, 622, 220, 75)) screen = MENU;
             else if (in(x, y, 920, 622, 320, 75)) guidePage = (guidePage + 1) % 4;
         } else if (screen == PICK) {
+            sound.play(Game.S_CLICK);
             for (int i = 0; i < Game.unlockedCount(level); i++) {
                 if (!in(x, y, 40 + (i % 6) * 202, 130 + (i / 6) * 190, 188, 175)) continue;
                 if (picked.contains(i)) picked.remove(Integer.valueOf(i));
@@ -397,6 +425,11 @@ public class GameView extends View {
 
     private void tapPlay(float x, float y) {
         if (paused || game.won || game.lost) {
+            sound.play(Game.S_CLICK);
+            if (paused && !game.won && !game.lost) {
+                if (in(x, y, 440, 265, 190, 80)) { sound.toggleMusic(); return; }
+                if (in(x, y, 650, 265, 190, 80)) { sound.toggleEffects(); return; }
+            }
             if (in(x, y, 440, 380, 400, 75)) {
                 if (game.won && level < Game.LEVELS) openPick(level + 1);
                 else if (game.won || game.lost) openPick(level);
@@ -409,6 +442,7 @@ public class GameView extends View {
         if (in(x, y, 1196, 24, 70, 70)) { paused = true; return; }
         if (in(x, y, 1114, 24, 70, 70)) { fast = !fast; return; }
         if (y < 122) {
+            sound.play(Game.S_CLICK);
             for (int i = 0; i < picked.size(); i++)
                 if (in(x, y, 124 + i * 108, 8, 102, 106))
                     selected = selected == picked.get(i) ? -1 : picked.get(i);
