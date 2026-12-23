@@ -2,6 +2,11 @@ package com.bantay.barangay;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.BitmapFactory;
+import android.content.Context;
+import android.content.res.AssetManager;
+import java.io.InputStream;
+import java.io.IOException;
 import android.graphics.Paint;
 import android.graphics.RectF;
 
@@ -14,6 +19,32 @@ import java.util.Map;
  */
 final class Sprites {
     private static final float SCALE = 1.5f;
+    private final AssetManager assets;
+
+    Sprites(Context context) { assets = context.getAssets(); }
+
+    private Bitmap loadCharacterAsset(int kind, int type, int frame) {
+        if (kind == 2) return null;
+        String[] names = kind == 0 ? Game.D_NAME : Game.M_NAME;
+        if (type < 0 || type >= names.length) return null;
+        String slug = names[type].toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+", "_").replaceAll("^_|_$", "");
+        String category = kind == 0 ? "defenders" : "monsters";
+        String base = "characters/" + category + "/" + slug + "/";
+        String[] candidates = new String[] { base + String.format(java.util.Locale.ROOT, "frame_%02d.png", frame), base + "sprite.png" };
+        for (String path : candidates) {
+            InputStream in = null;
+            try {
+                in = assets.open(path);
+                Bitmap bitmap = BitmapFactory.decodeStream(in);
+                if (bitmap != null) return bitmap;
+            } catch (IOException ignored) {
+                // Missing art is allowed during production; legacy artwork remains the fallback.
+            } finally {
+                if (in != null) try { in.close(); } catch (IOException ignored) { }
+            }
+        }
+        return null;
+    }
     private static final int MOST = 260;
     /** Keeps only the pictures used most recently, to stay light on memory. */
     private final LinkedHashMap<Integer, Bitmap> cache = new LinkedHashMap<Integer, Bitmap>(64, .75f, true) {
@@ -33,6 +64,8 @@ final class Sprites {
         int key = kind << 16 | type << 8 | frame;
         Bitmap b = cache.get(key);
         if (b != null) return b;
+        Bitmap supplied = loadCharacterAsset(kind, type, frame);
+        if (supplied != null) { cache.put(key, supplied); return supplied; }
         int w = (int) ((right(kind, type) - LEFT) * SCALE), h = (int) ((BOTTOM - TOP) * SCALE);
         b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(b);

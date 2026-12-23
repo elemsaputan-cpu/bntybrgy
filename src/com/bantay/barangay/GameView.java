@@ -27,7 +27,7 @@ public class GameView extends View {
     private final SharedPreferences prefs;
     private final List<Integer> picked = new ArrayList<Integer>();
     private final Sound sound;
-    private final Sprites sprites = new Sprites();
+    private final Sprites sprites;
     private final Achievements trophies;
     private String[] story = new String[0];
     private int storyLine, storyNext, pickPage, hallPage, settingsReturn, dragging = -1;
@@ -44,6 +44,7 @@ public class GameView extends View {
 
     public GameView(Context context) {
         super(context);
+        sprites = new Sprites(context);
         prefs = context.getSharedPreferences("save", Context.MODE_PRIVATE);
         sound = new Sound(context, prefs);
         trophies = new Achievements(prefs);

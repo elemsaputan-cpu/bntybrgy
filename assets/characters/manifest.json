@@ -1,0 +1,786 @@
+{
+  "schema_version": 1,
+  "asset_format": "transparent PNG RGBA",
+  "canvas": {
+    "width": 160,
+    "height": 152,
+    "bakunawa_width": 220,
+    "notes": "Use 160x152 for all defenders and monsters except Bakunawa, which uses 220x152. Keep the character centered with transparent padding."
+  },
+  "naming": {
+    "static": "sprite.png",
+    "animated": "frame_00.png through frame_07.png",
+    "priority": "matching frame_NN.png first; sprite.png fallback; original Canvas artwork fallback"
+  },
+  "animation": {
+    "defenders": "frame_00..frame_08 optional; frames 00-05 idle, 06-07 action, 08 blink",
+    "monsters": "frame_00..frame_07 optional"
+  },
+  "defenders": [
+    {
+      "id": 0,
+      "name": "Palay",
+      "slug": "palay",
+      "directory": "assets/characters/defenders/palay/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 1,
+      "name": "Bawang",
+      "slug": "bawang",
+      "directory": "assets/characters/defenders/bawang/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 2,
+      "name": "Lola Walis",
+      "slug": "lola_walis",
+      "directory": "assets/characters/defenders/lola_walis/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 3,
+      "name": "Asin",
+      "slug": "asin",
+      "directory": "assets/characters/defenders/asin/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 4,
+      "name": "Sili Bomb",
+      "slug": "sili_bomb",
+      "directory": "assets/characters/defenders/sili_bomb/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 5,
+      "name": "Kalamansi",
+      "slug": "kalamansi",
+      "directory": "assets/characters/defenders/kalamansi/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 6,
+      "name": "Parol",
+      "slug": "parol",
+      "directory": "assets/characters/defenders/parol/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 7,
+      "name": "Albularyo",
+      "slug": "albularyo",
+      "directory": "assets/characters/defenders/albularyo/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 8,
+      "name": "Tirador",
+      "slug": "tirador",
+      "directory": "assets/characters/defenders/tirador/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 9,
+      "name": "Sinigang",
+      "slug": "sinigang",
+      "directory": "assets/characters/defenders/sinigang/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 10,
+      "name": "Kampana",
+      "slug": "kampana",
+      "directory": "assets/characters/defenders/kampana/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 11,
+      "name": "Buntot Pagi",
+      "slug": "buntot_pagi",
+      "directory": "assets/characters/defenders/buntot_pagi/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 12,
+      "name": "Bibingka",
+      "slug": "bibingka",
+      "directory": "assets/characters/defenders/bibingka/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 13,
+      "name": "Saging",
+      "slug": "saging",
+      "directory": "assets/characters/defenders/saging/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 14,
+      "name": "Palaka",
+      "slug": "palaka",
+      "directory": "assets/characters/defenders/palaka/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 15,
+      "name": "Luya",
+      "slug": "luya",
+      "directory": "assets/characters/defenders/luya/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 16,
+      "name": "Abaniko",
+      "slug": "abaniko",
+      "directory": "assets/characters/defenders/abaniko/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 17,
+      "name": "Kawayan",
+      "slug": "kawayan",
+      "directory": "assets/characters/defenders/kawayan/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 18,
+      "name": "Kabute",
+      "slug": "kabute",
+      "directory": "assets/characters/defenders/kabute/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 19,
+      "name": "Sampaguita",
+      "slug": "sampaguita",
+      "directory": "assets/characters/defenders/sampaguita/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 20,
+      "name": "Gagamba",
+      "slug": "gagamba",
+      "directory": "assets/characters/defenders/gagamba/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 21,
+      "name": "Alitaptap",
+      "slug": "alitaptap",
+      "directory": "assets/characters/defenders/alitaptap/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 22,
+      "name": "Itak",
+      "slug": "itak",
+      "directory": "assets/characters/defenders/itak/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 23,
+      "name": "Ugat",
+      "slug": "ugat",
+      "directory": "assets/characters/defenders/ugat/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 24,
+      "name": "Perlas",
+      "slug": "perlas",
+      "directory": "assets/characters/defenders/perlas/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 25,
+      "name": "Alimango",
+      "slug": "alimango",
+      "directory": "assets/characters/defenders/alimango/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 26,
+      "name": "Sibat",
+      "slug": "sibat",
+      "directory": "assets/characters/defenders/sibat/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 27,
+      "name": "Niyog",
+      "slug": "niyog",
+      "directory": "assets/characters/defenders/niyog/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 28,
+      "name": "Lambat",
+      "slug": "lambat",
+      "directory": "assets/characters/defenders/lambat/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 29,
+      "name": "Parola",
+      "slug": "parola",
+      "directory": "assets/characters/defenders/parola/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 30,
+      "name": "Sulo",
+      "slug": "sulo",
+      "directory": "assets/characters/defenders/sulo/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 31,
+      "name": "Agimat",
+      "slug": "agimat",
+      "directory": "assets/characters/defenders/agimat/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 32,
+      "name": "Kris",
+      "slug": "kris",
+      "directory": "assets/characters/defenders/kris/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 33,
+      "name": "Agung",
+      "slug": "agung",
+      "directory": "assets/characters/defenders/agung/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 34,
+      "name": "Babaylan",
+      "slug": "babaylan",
+      "directory": "assets/characters/defenders/babaylan/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 35,
+      "name": "Lantaka",
+      "slug": "lantaka",
+      "directory": "assets/characters/defenders/lantaka/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 36,
+      "name": "Daruma",
+      "slug": "daruma",
+      "directory": "assets/characters/defenders/daruma/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 37,
+      "name": "Shuriken",
+      "slug": "shuriken",
+      "directory": "assets/characters/defenders/shuriken/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 38,
+      "name": "Olive Tree",
+      "slug": "olive_tree",
+      "directory": "assets/characters/defenders/olive_tree/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 39,
+      "name": "Aegis",
+      "slug": "aegis",
+      "directory": "assets/characters/defenders/aegis/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 40,
+      "name": "Ankh",
+      "slug": "ankh",
+      "directory": "assets/characters/defenders/ankh/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 41,
+      "name": "Cobra",
+      "slug": "cobra",
+      "directory": "assets/characters/defenders/cobra/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 42,
+      "name": "Rune Stone",
+      "slug": "rune_stone",
+      "directory": "assets/characters/defenders/rune_stone/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 43,
+      "name": "Hammer",
+      "slug": "hammer",
+      "directory": "assets/characters/defenders/hammer/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 44,
+      "name": "Paputok",
+      "slug": "paputok",
+      "directory": "assets/characters/defenders/paputok/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 45,
+      "name": "Jade Lion",
+      "slug": "jade_lion",
+      "directory": "assets/characters/defenders/jade_lion/",
+      "required_file": "sprite.png or frame_00.png"
+    }
+  ],
+  "monsters": [
+    {
+      "id": 0,
+      "name": "Aswang",
+      "slug": "aswang",
+      "directory": "assets/characters/monsters/aswang/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 1,
+      "name": "Tiyanak",
+      "slug": "tiyanak",
+      "directory": "assets/characters/monsters/tiyanak/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 2,
+      "name": "Duwende",
+      "slug": "duwende",
+      "directory": "assets/characters/monsters/duwende/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 3,
+      "name": "Sigbin",
+      "slug": "sigbin",
+      "directory": "assets/characters/monsters/sigbin/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 4,
+      "name": "Manananggal",
+      "slug": "manananggal",
+      "directory": "assets/characters/monsters/manananggal/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 5,
+      "name": "Kapre",
+      "slug": "kapre",
+      "directory": "assets/characters/monsters/kapre/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 6,
+      "name": "Tikbalang",
+      "slug": "tikbalang",
+      "directory": "assets/characters/monsters/tikbalang/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 7,
+      "name": "Multo",
+      "slug": "multo",
+      "directory": "assets/characters/monsters/multo/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 8,
+      "name": "Santelmo",
+      "slug": "santelmo",
+      "directory": "assets/characters/monsters/santelmo/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 9,
+      "name": "Mangkukulam",
+      "slug": "mangkukulam",
+      "directory": "assets/characters/monsters/mangkukulam/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 10,
+      "name": "Nuno sa Punso",
+      "slug": "nuno_sa_punso",
+      "directory": "assets/characters/monsters/nuno_sa_punso/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 11,
+      "name": "Bungisngis",
+      "slug": "bungisngis",
+      "directory": "assets/characters/monsters/bungisngis/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 12,
+      "name": "Bakunawa",
+      "slug": "bakunawa",
+      "directory": "assets/characters/monsters/bakunawa/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 13,
+      "name": "Syokoy",
+      "slug": "syokoy",
+      "directory": "assets/characters/monsters/syokoy/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 14,
+      "name": "Ekek",
+      "slug": "ekek",
+      "directory": "assets/characters/monsters/ekek/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 15,
+      "name": "Berberoka",
+      "slug": "berberoka",
+      "directory": "assets/characters/monsters/berberoka/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 16,
+      "name": "Amomongo",
+      "slug": "amomongo",
+      "directory": "assets/characters/monsters/amomongo/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 17,
+      "name": "Dalaketnon",
+      "slug": "dalaketnon",
+      "directory": "assets/characters/monsters/dalaketnon/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 18,
+      "name": "Pugot",
+      "slug": "pugot",
+      "directory": "assets/characters/monsters/pugot/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 19,
+      "name": "Wakwak",
+      "slug": "wakwak",
+      "directory": "assets/characters/monsters/wakwak/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 20,
+      "name": "Lamang Lupa",
+      "slug": "lamang_lupa",
+      "directory": "assets/characters/monsters/lamang_lupa/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 21,
+      "name": "Anggitay",
+      "slug": "anggitay",
+      "directory": "assets/characters/monsters/anggitay/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 22,
+      "name": "Balbal",
+      "slug": "balbal",
+      "directory": "assets/characters/monsters/balbal/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 23,
+      "name": "Buwaya",
+      "slug": "buwaya",
+      "directory": "assets/characters/monsters/buwaya/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 24,
+      "name": "Kataw",
+      "slug": "kataw",
+      "directory": "assets/characters/monsters/kataw/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 25,
+      "name": "Magindara",
+      "slug": "magindara",
+      "directory": "assets/characters/monsters/magindara/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 26,
+      "name": "Sirena",
+      "slug": "sirena",
+      "directory": "assets/characters/monsters/sirena/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 27,
+      "name": "Pugita",
+      "slug": "pugita",
+      "directory": "assets/characters/monsters/pugita/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 28,
+      "name": "Kalansay",
+      "slug": "kalansay",
+      "directory": "assets/characters/monsters/kalansay/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 29,
+      "name": "Sarangay",
+      "slug": "sarangay",
+      "directory": "assets/characters/monsters/sarangay/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 30,
+      "name": "Mandurugo",
+      "slug": "mandurugo",
+      "directory": "assets/characters/monsters/mandurugo/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 31,
+      "name": "Busaw",
+      "slug": "busaw",
+      "directory": "assets/characters/monsters/busaw/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 32,
+      "name": "Tambaluslos",
+      "slug": "tambaluslos",
+      "directory": "assets/characters/monsters/tambaluslos/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 33,
+      "name": "Kappa",
+      "slug": "kappa",
+      "directory": "assets/characters/monsters/kappa/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 34,
+      "name": "Kitsune",
+      "slug": "kitsune",
+      "directory": "assets/characters/monsters/kitsune/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 35,
+      "name": "Rokurokubi",
+      "slug": "rokurokubi",
+      "directory": "assets/characters/monsters/rokurokubi/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 36,
+      "name": "Tengu",
+      "slug": "tengu",
+      "directory": "assets/characters/monsters/tengu/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 37,
+      "name": "Oni",
+      "slug": "oni",
+      "directory": "assets/characters/monsters/oni/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 38,
+      "name": "Orochi",
+      "slug": "orochi",
+      "directory": "assets/characters/monsters/orochi/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 39,
+      "name": "Satyr",
+      "slug": "satyr",
+      "directory": "assets/characters/monsters/satyr/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 40,
+      "name": "Harpy",
+      "slug": "harpy",
+      "directory": "assets/characters/monsters/harpy/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 41,
+      "name": "Medusa",
+      "slug": "medusa",
+      "directory": "assets/characters/monsters/medusa/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 42,
+      "name": "Minotaur",
+      "slug": "minotaur",
+      "directory": "assets/characters/monsters/minotaur/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 43,
+      "name": "Cyclops",
+      "slug": "cyclops",
+      "directory": "assets/characters/monsters/cyclops/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 44,
+      "name": "Hydra",
+      "slug": "hydra",
+      "directory": "assets/characters/monsters/hydra/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 45,
+      "name": "Mummy",
+      "slug": "mummy",
+      "directory": "assets/characters/monsters/mummy/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 46,
+      "name": "Scarab",
+      "slug": "scarab",
+      "directory": "assets/characters/monsters/scarab/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 47,
+      "name": "Anubis",
+      "slug": "anubis",
+      "directory": "assets/characters/monsters/anubis/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 48,
+      "name": "Sphinx",
+      "slug": "sphinx",
+      "directory": "assets/characters/monsters/sphinx/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 49,
+      "name": "Ammit",
+      "slug": "ammit",
+      "directory": "assets/characters/monsters/ammit/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 50,
+      "name": "Pharaoh",
+      "slug": "pharaoh",
+      "directory": "assets/characters/monsters/pharaoh/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 51,
+      "name": "Draugr",
+      "slug": "draugr",
+      "directory": "assets/characters/monsters/draugr/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 52,
+      "name": "Dark Elf",
+      "slug": "dark_elf",
+      "directory": "assets/characters/monsters/dark_elf/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 53,
+      "name": "Troll",
+      "slug": "troll",
+      "directory": "assets/characters/monsters/troll/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 54,
+      "name": "Valkyrie",
+      "slug": "valkyrie",
+      "directory": "assets/characters/monsters/valkyrie/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 55,
+      "name": "Fenrir",
+      "slug": "fenrir",
+      "directory": "assets/characters/monsters/fenrir/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 56,
+      "name": "Jotunn",
+      "slug": "jotunn",
+      "directory": "assets/characters/monsters/jotunn/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 57,
+      "name": "Jiangshi",
+      "slug": "jiangshi",
+      "directory": "assets/characters/monsters/jiangshi/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 58,
+      "name": "Vampire",
+      "slug": "vampire",
+      "directory": "assets/characters/monsters/vampire/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 59,
+      "name": "Werewolf",
+      "slug": "werewolf",
+      "directory": "assets/characters/monsters/werewolf/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 60,
+      "name": "Banshee",
+      "slug": "banshee",
+      "directory": "assets/characters/monsters/banshee/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 61,
+      "name": "Nian",
+      "slug": "nian",
+      "directory": "assets/characters/monsters/nian/",
+      "required_file": "sprite.png or frame_00.png"
+    },
+    {
+      "id": 62,
+      "name": "Great Dragon",
+      "slug": "great_dragon",
+      "directory": "assets/characters/monsters/great_dragon/",
+      "required_file": "sprite.png or frame_00.png"
+    }
+  ]
+}
